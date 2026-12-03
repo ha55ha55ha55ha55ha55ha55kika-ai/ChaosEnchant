@@ -1,0 +1,51 @@
+enchant:
+  # Whose item gets enchanted on a hit: VICTIM, ATTACKER, BOTH
+  target: VICTIM
+  # Which item: HAND (main hand) or ALL (one random item from hands + armor)
+  items: HAND
+  # How many random enchantments are applied per hit
+  amount-per-hit: 1
+  # Random level range (max 255 is the hard limit of the game)
+  min-level: 1
+  max-level: 255
+  # Allow Curse of Binding / Vanishing
+  allow-curses: true
+  # Enchantments that must never be rolled, e.g. "minecraft:mending"
+  blacklist: []
+  # Show the rolled enchantment on the action bar
+  notify: true
+
+# Vanilla Wind Burst only works on maces (smash attack). This makes it work
+# on any item (swords, axes, sticks, ...) when the holder hits with a melee attack.
+wind-burst:
+  enabled: true
+  base-velocity: 0.9
+  per-level: 0.35
+  # Hard cap of the upward speed (the game clamps velocity around 3.9)
+  max-velocity: 3.9
+  # Push of nearby entities
+  push-radius: 3.5
+  push-base: 0.6
+  push-per-level: 0.1
+  push-max: 3.9
+  # Cancel the first fall damage after a burst
+  negate-fall-damage: true
+  fall-protection-seconds: 60
+
+# Makes enchantments work on ANY item / slot (Protection on a sword, Infinity on food,
+# Respiration on boots, Thorns in the hand, Riptide on a stick, ...).
+universal:
+  enabled: true
+  # Vanilla caps total protection at 20 (= 80% less damage). Set 25 for full immunity.
+  max-epf: 20
+
+# Right click with a Loyalty weapon (not a trident) to throw it. It flies, hits once
+# and flies back to you.
+loyalty-throw:
+  enabled: true
+  speed: 1.6
+  range: 32.0
+  damage: 8.0
+  max-seconds: 20
+  # Which items can be thrown (matched by the end of the material name)
+  item-suffixes: [SWORD, AXE, PICKAXE, SHOVEL, HOE, MACE, SPEAR]
