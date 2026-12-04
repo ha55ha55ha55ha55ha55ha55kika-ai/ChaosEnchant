@@ -95,6 +95,12 @@ public final class OffenseListener implements Listener {
             victim.setFireTicks(Math.max(victim.getFireTicks(), fireTicks));
         }
 
+        // Frost Walker on a weapon: freezes the target
+        int frost = Universal.extra(plugin, attacker, "frost_walker");
+        if (frost > 0) {
+            Universal.freeze(victim, frost);
+        }
+
         // Knockback (from other items) and Punch
         int knockback = Universal.extra(plugin, attacker, "knockback");
         int punch = Universal.total(plugin, attacker, "punch");

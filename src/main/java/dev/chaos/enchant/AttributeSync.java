@@ -5,6 +5,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -41,6 +42,17 @@ public final class AttributeSync implements Runnable {
             apply(player, "soul_speed", Attribute.MOVEMENT_SPEED,
                     soul > 0 && onSoul ? Math.min(3.0, 0.3 + 0.105 * soul) : 0.0,
                     AttributeModifier.Operation.ADD_SCALAR);
+
+            // Respiration: air aura for nearby players
+            int respiration = enabled ? Universal.total(plugin, player, "respiration") : 0;
+            if (respiration > 0) {
+                double radius = Math.min(12.0, 3.0 + respiration);
+                for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
+                    if (entity instanceof Player other && other.getRemainingAir() < other.getMaximumAir()) {
+                        other.setRemainingAir(Math.min(other.getMaximumAir(), other.getRemainingAir() + 30));
+                    }
+                }
+            }
 
             ItemStack main = player.getInventory().getItemInMainHand();
 

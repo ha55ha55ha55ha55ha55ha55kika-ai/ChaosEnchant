@@ -3,6 +3,7 @@ package dev.chaos.enchant;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -15,8 +16,13 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.loot.LootContext;
 import org.bukkit.loot.LootTable;
 
@@ -80,6 +86,57 @@ public final class ExtraListener implements Listener {
             ItemStack treasure = treasure(dead.getLocation(), luck);
             if (treasure != null) event.getDrops().add(treasure);
         }
+
+        // Mending: every kill repairs equipped items and the thrown item
+        int exp = Math.max(1, event.getDroppedExp());
+        PlayerInventory inv = killer.getInventory();
+        for (EquipmentSlot slot : Universal.SLOTS) {
+            ItemStack equipped = inv.getItem(slot);
+            if (repair(equipped, exp)) inv.setItem(slot, equipped);
+        }
+        repair(thrown, exp);
+
+        // Silk Touch: chance for a trophy (head or spawn egg)
+        int silk = Universal.total(plugin, killer, "silk_touch") + Universal.level(plugin, thrown, "silk_touch");
+        if (silk > 0 && rnd.nextDouble() < Math.min(1.0, s.silkChance * silk)) {
+            ItemStack trophy = trophy(dead);
+            if (trophy != null) event.getDrops().add(trophy);
+        }
+    }
+
+    private boolean repair(ItemStack item, int exp) {
+        int mending = Universal.level(plugin, item, "mending");
+        if (mending <= 0) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (!(meta instanceof Damageable damageable) || damageable.getDamage() <= 0) return false;
+        long amount = 2L * exp * mending;
+        damageable.setDamage((int) Math.max(0L, damageable.getDamage() - amount));
+        item.setItemMeta(meta);
+        return true;
+    }
+
+    private ItemStack trophy(LivingEntity dead) {
+        EntityType type = dead.getType();
+        Material head = switch (type) {
+            case ZOMBIE -> Material.ZOMBIE_HEAD;
+            case SKELETON -> Material.SKELETON_SKULL;
+            case WITHER_SKELETON -> Material.WITHER_SKELETON_SKULL;
+            case CREEPER -> Material.CREEPER_HEAD;
+            case PIGLIN -> Material.PIGLIN_HEAD;
+            case ENDER_DRAGON -> Material.DRAGON_HEAD;
+            case PLAYER -> Material.PLAYER_HEAD;
+            default -> null;
+        };
+        if (head == null) {
+            Material egg = Material.matchMaterial(type.name() + "_SPAWN_EGG");
+            return egg == null ? null : new ItemStack(egg);
+        }
+        ItemStack stack = new ItemStack(head);
+        if (dead instanceof Player victim && stack.getItemMeta() instanceof SkullMeta meta) {
+            meta.setOwningPlayer(victim);
+            stack.setItemMeta(meta);
+        }
+        return stack;
     }
 
     private ItemStack treasure(Location location, int luck) {

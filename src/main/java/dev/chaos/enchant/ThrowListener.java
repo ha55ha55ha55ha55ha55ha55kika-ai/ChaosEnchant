@@ -284,6 +284,11 @@ public final class ThrowListener implements Listener {
                 target.setFireTicks(Math.max(target.getFireTicks(), fire));
             }
 
+            int frost = lvl("frost_walker");
+            if (frost > 0 && target.isValid()) {
+                Universal.freeze(target, frost);
+            }
+
             double knock = Math.min(4.0, 0.5 * lvl("knockback") + 0.6 * lvl("punch"));
             if (knock > 0 && target.isValid()) {
                 Vector push = dir.clone().setY(0);

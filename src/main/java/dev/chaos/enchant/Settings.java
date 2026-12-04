@@ -31,8 +31,15 @@ public final class Settings {
     public final int lootMaxExtra;
     public final int fortuneMaxExtra;
     public final double luckChance;
+    public final double silkChance;
     public final int hasteMax;
     public final double lureMaxRadius;
+
+    public final boolean feedEnabled;
+    public final boolean feedRequireSneak;
+    public final boolean feedPlayers;
+    public final boolean eatBuffs;
+    public final int feedMaxSeconds;
 
     public final boolean throwEnabled;
     public final double throwSpeed;
@@ -87,8 +94,15 @@ public final class Settings {
         this.lootMaxExtra = Math.max(0, c.getInt("bonus.looting-max-extra", 16));
         this.fortuneMaxExtra = Math.max(0, c.getInt("bonus.fortune-max-extra", 16));
         this.luckChance = Math.max(0.0, c.getDouble("bonus.luck-chance-per-level", 0.05));
+        this.silkChance = Math.max(0.0, c.getDouble("bonus.silk-trophy-chance-per-level", 0.1));
         this.hasteMax = Math.max(1, c.getInt("bonus.efficiency-haste-max", 10));
         this.lureMaxRadius = Math.max(1.0, c.getDouble("bonus.lure-max-radius", 24.0));
+
+        this.feedEnabled = c.getBoolean("feeding.enabled", true);
+        this.feedRequireSneak = c.getBoolean("feeding.require-sneak", true);
+        this.feedPlayers = c.getBoolean("feeding.players", true);
+        this.eatBuffs = c.getBoolean("feeding.eating-buffs", true);
+        this.feedMaxSeconds = Math.max(1, c.getInt("feeding.max-effect-seconds", 600));
 
         this.throwEnabled = c.getBoolean("loyalty-throw.enabled", true);
         this.throwSpeed = Math.max(0.2, c.getDouble("loyalty-throw.speed", 1.6));

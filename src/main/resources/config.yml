@@ -71,10 +71,39 @@ loyalty-throw:
 #   Breach         = ignores part of the target's armor (non-mace)
 #   Multishot      = melee hit also cleaves up to 2 extra targets per level
 #   Binding Curse  = the item cannot be dropped or put into chests
+#   Frost Walker   = melee hits and thrown items freeze and slow the target
+#   Respiration    = nearby players get air refilled (air aura)
+#   Mending        = every kill repairs equipped (and thrown) items
+#   Silk Touch     = kills can drop a trophy: the mob's head or its spawn egg
 #   Infinity       = totems of undying are not used up, items never lose durability
 bonus:
   looting-max-extra: 16
   fortune-max-extra: 16
   luck-chance-per-level: 0.05
+  silk-trophy-chance-per-level: 0.1
   efficiency-haste-max: 10
   lure-max-radius: 24.0
+
+# Feeding: right click a mob or player with an enchanted item, or eat / drink it yourself.
+# Meals: Fortune = bigger meal for players (+2 food and saturation per level).
+#   Lure / Loyalty  = tames wolves, cats, parrots, horses, donkeys, llamas (no sneak needed)
+#   Mending         = heals the mob (4 HP per level)
+#   Quick Charge    = babies grow up faster
+#   Fortune         = the item works as breeding food for any animal
+#   Multishot       = like Fortune, and the breeding gives twins (1 extra baby per level, max 4)
+#   Infinity        = the item is not used up
+#   Potion effects: Protection = Resistance, Fire Protection = Fire Resistance,
+#   Feather Falling = Slow Falling, Respiration = Water Breathing, Aqua Affinity = Conduit Power,
+#   Depth Strider = Dolphin's Grace, Soul Speed = Speed, Wind Burst = Jump Boost,
+#   Sharpness = Strength, Efficiency = Haste, Power = Health Boost, Thorns = Regeneration,
+#   Swift Sneak = Night Vision, Luck of the Sea = Luck, Unbreaking = Absorption,
+#   Vanishing Curse = Invisibility
+feeding:
+  enabled: true
+  # Everything except taming needs sneaking, so villagers / saddles / shears keep working
+  require-sneak: true
+  # Allow feeding other players too (healing, meals and potion effects)
+  players: true
+  # Eating or drinking an enchanted item gives the same buffs to the eater
+  eating-buffs: true
+  max-effect-seconds: 600

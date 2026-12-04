@@ -29,6 +29,7 @@ public final class ChaosEnchantPlugin extends JavaPlugin {
         throwListener = new ThrowListener(this);
         pm.registerEvents(throwListener, this);
         pm.registerEvents(new ExtraListener(this), this);
+        pm.registerEvents(new FeedListener(this), this);
         pm.registerEvents(new KillListener(this), this);
         getServer().getScheduler().runTaskTimer(this, new AttributeSync(this), 20L, 10L);
         getServer().getScheduler().runTaskTimer(this, new MagnetTask(this), 20L, 2L);

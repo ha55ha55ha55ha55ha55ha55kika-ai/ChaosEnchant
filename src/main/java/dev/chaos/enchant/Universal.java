@@ -1,11 +1,15 @@
 package dev.chaos.enchant;
 
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.EnumSet;
 import java.util.Set;
@@ -79,5 +83,14 @@ final class Universal {
         if (empty(item)) return 0;
         Enchantment e = plugin.ench(key);
         return e == null ? 0 : item.getEnchantmentLevel(e);
+    }
+
+    /** Frost Walker on a weapon: freezes and slows the target. */
+    static void freeze(LivingEntity victim, int level) {
+        int ticks = Math.min(600, 140 + 40 * level);
+        victim.setFreezeTicks(Math.max(victim.getFreezeTicks(), ticks));
+        int duration = 20 * (2 + Math.min(level, 20));
+        victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, duration, Math.min(level, 4), true, true, true));
+        victim.getWorld().spawnParticle(Particle.SNOWFLAKE, victim.getLocation().add(0, 1, 0), 20, 0.3, 0.5, 0.3, 0.02);
     }
 }
