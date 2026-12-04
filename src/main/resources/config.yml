@@ -1,0 +1,80 @@
+enchant:
+  # Killing a mob enchants the killer's item with a random enchantment.
+  # Also trigger when a player is killed?
+  kill-players: false
+  # Which item: HAND (main hand) or ALL (one random item from hands + armor)
+  items: HAND
+  # How many random enchantments are applied per kill
+  amount-per-kill: 1
+  # Random level range (255 is the hard limit of the game)
+  min-level: 1
+  max-level: 255
+  # Allow Curse of Binding / Vanishing
+  allow-curses: true
+  # Enchantments that must never be rolled, e.g. "minecraft:mending"
+  blacklist: []
+  # Show the rolled enchantment on the action bar
+  notify: true
+
+# Vanilla Wind Burst only works on maces (smash attack). This makes it work
+# on any item when the holder hits with a melee attack.
+wind-burst:
+  enabled: true
+  base-velocity: 0.9
+  per-level: 0.35
+  max-velocity: 3.9
+  push-radius: 3.5
+  push-base: 0.6
+  push-per-level: 0.1
+  push-max: 3.9
+  negate-fall-damage: true
+  fall-protection-seconds: 60
+
+# Makes enchantments work on ANY item / slot (Protection on a sword, Infinity on food,
+# Respiration on boots, Thorns in the hand, Riptide on a stick, ...).
+universal:
+  enabled: true
+  # Vanilla caps total protection at 20 (= 80% less damage). Set 25 for full immunity.
+  max-epf: 20
+
+# Right click with ANY item that has Loyalty to throw it. It flies, hits and flies back.
+# Other enchantments change the throw like they do for vanilla projectiles:
+# Multishot = 3 throws (+2 per level), Piercing = goes through entities, Quick Charge = faster,
+# Power / Sharpness / Smite / Bane / Impaling = damage, Punch / Knockback = push,
+# Flame / Fire Aspect = fire, Sweeping Edge = area damage, Wind Burst = wind blast on hit,
+# Channeling = lightning in a thunderstorm, Infinity = the item stays in your hand,
+# Unbreaking = durability loss on hit.
+loyalty-throw:
+  enabled: true
+  speed: 1.6
+  range: 32.0
+  damage: 8.0
+  max-seconds: 20
+  max-active-per-player: 60
+  max-speed-multiplier: 3.0
+  # Multishot level L gives 1 + 2*L throws, at most 1 + 2*max-pairs
+  multishot-max-pairs: 7
+  multishot-angle: 10.0
+  # Items that can NOT be thrown (e.g. add BOW, CROSSBOW if you want to keep shooting them)
+  excluded-items: [TRIDENT]
+
+# New uses for enchantments that normally do nothing on a given item.
+#   Lure           = item / XP magnet around you (radius grows with level)
+#   Luck of the Sea= chance for a fishing-treasure drop on every mob kill
+#   Looting        = extra drops from any equipped item (and thrown items)
+#   Fortune        = multiplies block drops when held on a non-tool item
+#   Silk Touch     = blocks drop themselves when held on a non-tool item
+#   Efficiency     = Haste while held on a non-tool item
+#   Quick Charge   = faster attack speed while held
+#   Power/Punch/Flame = bonus damage / knockback / fire on melee hits
+#   Density        = bonus damage per block fallen (non-mace)
+#   Breach         = ignores part of the target's armor (non-mace)
+#   Multishot      = melee hit also cleaves up to 2 extra targets per level
+#   Binding Curse  = the item cannot be dropped or put into chests
+#   Infinity       = totems of undying are not used up, items never lose durability
+bonus:
+  looting-max-extra: 16
+  fortune-max-extra: 16
+  luck-chance-per-level: 0.05
+  efficiency-haste-max: 10
+  lure-max-radius: 24.0
