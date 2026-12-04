@@ -59,7 +59,6 @@ loyalty-throw:
   excluded-items: [TRIDENT]
 
 # New uses for enchantments that normally do nothing on a given item.
-#   Lure           = item / XP magnet around you (radius grows with level)
 #   Luck of the Sea= chance for a fishing-treasure drop on every mob kill
 #   Looting        = extra drops from any equipped item (and thrown items)
 #   Fortune        = multiplies block drops when held on a non-tool item
@@ -74,7 +73,7 @@ loyalty-throw:
 #   Frost Walker   = melee hits and thrown items freeze and slow the target
 #   Respiration    = nearby players get air refilled (air aura)
 #   Mending        = every kill repairs equipped (and thrown) items
-#   Silk Touch     = kills can drop a trophy: the mob's head or its spawn egg
+#   Silk Touch     = kills can drop the mob's head (zombie, skeleton, creeper, ...)
 #   Infinity       = totems of undying are not used up, items never lose durability
 bonus:
   looting-max-extra: 16
@@ -82,7 +81,6 @@ bonus:
   luck-chance-per-level: 0.05
   silk-trophy-chance-per-level: 0.1
   efficiency-haste-max: 10
-  lure-max-radius: 24.0
 
 # Feeding: right click a mob or player with an enchanted item, or eat / drink it yourself.
 # Meals: Fortune = bigger meal for players (+2 food and saturation per level).

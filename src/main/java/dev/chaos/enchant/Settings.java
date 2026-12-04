@@ -33,7 +33,6 @@ public final class Settings {
     public final double luckChance;
     public final double silkChance;
     public final int hasteMax;
-    public final double lureMaxRadius;
 
     public final boolean feedEnabled;
     public final boolean feedRequireSneak;
@@ -96,7 +95,6 @@ public final class Settings {
         this.luckChance = Math.max(0.0, c.getDouble("bonus.luck-chance-per-level", 0.05));
         this.silkChance = Math.max(0.0, c.getDouble("bonus.silk-trophy-chance-per-level", 0.1));
         this.hasteMax = Math.max(1, c.getInt("bonus.efficiency-haste-max", 10));
-        this.lureMaxRadius = Math.max(1.0, c.getDouble("bonus.lure-max-radius", 24.0));
 
         this.feedEnabled = c.getBoolean("feeding.enabled", true);
         this.feedRequireSneak = c.getBoolean("feeding.require-sneak", true);

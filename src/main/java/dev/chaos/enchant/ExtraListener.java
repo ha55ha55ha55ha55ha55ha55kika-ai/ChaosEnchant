@@ -96,7 +96,7 @@ public final class ExtraListener implements Listener {
         }
         repair(thrown, exp);
 
-        // Silk Touch: chance for a trophy (head or spawn egg)
+        // Silk Touch: chance for a mob head
         int silk = Universal.total(plugin, killer, "silk_touch") + Universal.level(plugin, thrown, "silk_touch");
         if (silk > 0 && rnd.nextDouble() < Math.min(1.0, s.silkChance * silk)) {
             ItemStack trophy = trophy(dead);
@@ -127,10 +127,7 @@ public final class ExtraListener implements Listener {
             case PLAYER -> Material.PLAYER_HEAD;
             default -> null;
         };
-        if (head == null) {
-            Material egg = Material.matchMaterial(type.name() + "_SPAWN_EGG");
-            return egg == null ? null : new ItemStack(egg);
-        }
+        if (head == null) return null;
         ItemStack stack = new ItemStack(head);
         if (dead instanceof Player victim && stack.getItemMeta() instanceof SkullMeta meta) {
             meta.setOwningPlayer(victim);
